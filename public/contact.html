@@ -10,32 +10,167 @@
     gtag('js', new Date());
     gtag('config', 'G-DQ9YGFG45Q');
   </script>
-    <link rel="canonical" href="https://sportskeen.com/contact.html">
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact â€” SportsKeen</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="canonical" href="https://sportskeen.com/contact.html">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact SportsKeen &mdash; Get in Touch</title>
+  <meta name="description" content="Contact SportsKeen for editorial enquiries, advertising, partnerships or copyright issues. We respond within 48 hours." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Playfair+Display:wght@700&family=Bebas+Neue&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <style>
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 8px; }
-    .contact-form-wrap { background: var(--surface); border-radius: var(--radius-lg); padding: 32px; border: 1px solid var(--border-light); box-shadow: var(--shadow-md); }
+    .contact-hero {
+      background: linear-gradient(135deg, #0D0D1A 0%, #1a1a2e 60%, #E8152A22 100%);
+      padding: 64px 0 48px;
+      text-align: center;
+      border-bottom: 3px solid #E8152A;
+    }
+    .contact-hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      color: #fff;
+      letter-spacing: 3px;
+      margin: 0 0 12px;
+    }
+    .contact-hero h1 span { color: #E8152A; }
+    .contact-hero p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1.05rem;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .contact-body {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 40px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .contact-body { grid-template-columns: 1fr; }
+    }
+
+    /* Form */
+    .contact-form-wrap {
+      background: #fff;
+      border-radius: 14px;
+      padding: 36px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+      border-top: 3px solid #E8152A;
+    }
+    .contact-form-wrap h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #0D0D1A;
+      margin: 0 0 24px;
+    }
     .form-group { margin-bottom: 18px; }
-    .form-group label { display: block; font-size: .8rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .4px; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius); font-family: var(--font); font-size: .88rem; color: var(--text-primary); outline: none; transition: border-color .2s; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--brand-red); }
-    .form-group textarea { resize: vertical; min-height: 120px; }
-    .submit-btn { width: 100%; padding: 12px; background: var(--brand-red); color: white; border: none; border-radius: var(--radius); font-family: var(--font); font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .2s; }
-    .submit-btn:hover { background: var(--brand-red-dark); }
-    .contact-info { display: flex; flex-direction: column; gap: 20px; }
-    .info-card { background: var(--surface); border-radius: var(--radius); padding: 20px; border: 1px solid var(--border-light); }
-    .info-card h3 { font-size: .9rem; font-weight: 700; margin-bottom: 6px; }
-    .info-card p { font-size: .82rem; color: var(--text-secondary); line-height: 1.6; }
-    @media(max-width:768px){ .contact-grid { grid-template-columns: 1fr; } }
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #6B7280;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: #111827;
+      outline: none;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+      background: #F9FAFB;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #E8152A;
+      background: #fff;
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .submit-btn {
+      width: 100%;
+      padding: 13px;
+      background: #E8152A;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.3px;
+    }
+    .submit-btn:hover { background: #C01020; }
+    .submit-btn:active { transform: scale(0.99); }
+
+    /* Info cards */
+    .contact-sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .info-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      border-left: 4px solid #E8152A;
+    }
+    .info-card-icon {
+      width: 36px;
+      height: 36px;
+      background: #FEE2E2;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .info-card-icon svg { color: #E8152A; }
+    .info-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0D0D1A;
+      margin: 0 0 6px;
+    }
+    .info-card p {
+      font-size: 0.84rem;
+      color: #6B7280;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .success-box {
+      text-align: center;
+      padding: 48px 20px;
+    }
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      background: #DCFCE7;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .success-box h3 { font-size: 1.2rem; color: #0D0D1A; margin: 0 0 8px; }
+    .success-box p { font-size: 0.9rem; color: #6B7280; margin: 0; }
   </style>
 </head>
 <body>
 <div class="ticker-wrap" id="tickerWrap">
   <div class="ticker-label"><span class="live-dot"></span>LIVE</div>
-  <div class="ticker-track" id="tickerTrack"><span class="ticker-item">Loading latest headlinesâ€¦</span></div>
+  <div class="ticker-track" id="tickerTrack"><span class="ticker-item">Loading latest headlines&hellip;</span></div>
 </div>
 <header class="site-header" id="siteHeader">
   <div class="header-inner container">
@@ -45,80 +180,114 @@
       <div class="logo-tagline"><span>Breaking</span><span>Sports</span><span>News</span></div>
     </a>
     <div class="header-search">
-      <input type="search" id="searchInput" placeholder="Search sports newsâ€¦" autocomplete="off" />
+      <input type="search" id="searchInput" placeholder="Search sports news&hellip;" autocomplete="off" />
       <button class="search-btn" id="searchBtn" aria-label="Search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       </button>
     </div>
-    <div class="header-actions">
-    </div>
+    <div class="header-actions"></div>
   </div>
 </header>
 <nav class="sport-nav" id="sportNav">
   <div class="container">
     <div class="sport-nav-inner">
       <a href="index.html" class="nav-pill" data-sport="all">All Sports</a>
-      <a href="sport.html?sport=Football" class="nav-pill">âš½ Football</a>
-      <a href="sport.html?sport=Cricket" class="nav-pill">ðŸ Cricket</a>
-      <a href="sport.html?sport=F1" class="nav-pill">ðŸŽï¸ F1</a>
-      <a href="sport.html?sport=Tennis" class="nav-pill">ðŸŽ¾ Tennis</a>
-      <a href="sport.html?sport=Basketball" class="nav-pill">ðŸ€ Basketball</a>
-      <a href="sport.html?sport=Rugby" class="nav-pill">ðŸ‰ Rugby</a>
-      <a href="sport.html?sport=Golf" class="nav-pill">â›³ Golf</a>
-      <a href="sport.html?sport=Athletics" class="nav-pill">ðŸƒ Athletics</a>
+      <a href="sport.html?sport=Football" class="nav-pill">Football</a>
+      <a href="sport.html?sport=Cricket" class="nav-pill">Cricket</a>
+      <a href="sport.html?sport=F1" class="nav-pill">F1</a>
+      <a href="sport.html?sport=Tennis" class="nav-pill">Tennis</a>
+      <a href="sport.html?sport=Basketball" class="nav-pill">Basketball</a>
+      <a href="sport.html?sport=Rugby" class="nav-pill">Rugby</a>
+      <a href="sport.html?sport=Golf" class="nav-pill">Golf</a>
+      <a href="sport.html?sport=Athletics" class="nav-pill">Athletics</a>
       <span class="nav-divider"></span>
       <a href="about.html" class="nav-pill nav-link">About</a>
       <a href="contact.html" class="nav-pill nav-link active">Contact</a>
     </div>
   </div>
 </nav>
-<div class="page-hero"><div class="container"><h1>Contact SportsKeen</h1><p>Got a tip, a question, or want to work with us? We'd love to hear from you.</p></div></div>
-<div class="page-content" style="max-width:900px">
-  <div class="contact-grid">
-    <div class="contact-form-wrap">
-      <h2 style="margin-top:0;margin-bottom:20px;font-size:1.1rem">Send us a message</h2>
-      <form id="contactForm">
-        <div class="form-group"><label>Your Name</label><input type="text" placeholder="John Smith" required /></div>
-        <div class="form-group"><label>Email Address</label><input type="email" placeholder="john@example.com" required /></div>
-        <div class="form-group">
-          <label>Subject</label>
-          <select>
-            <option>Editorial Enquiry</option>
-            <option>Advertising & Partnerships</option>
-            <option>Copyright / Content Issue</option>
-            <option>Technical Issue</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <div class="form-group"><label>Message</label><textarea placeholder="Tell us what's on your mindâ€¦" required></textarea></div>
-        <button type="submit" class="submit-btn">Send Message â†’</button>
-      </form>
-    </div>
-    <div class="contact-info">
-      <div class="info-card">
-        <h3>ðŸ“ Editorial</h3>
-        <p>Have a sports story tip or want to contribute? We're always looking for sharp sports writers who fit the SportsKeen voice.</p>
-      </div>
-      <div class="info-card">
-        <h3>ðŸ“¢ Advertising</h3>
-        <p>Interested in reaching our sports-passionate audience? We offer display advertising, sponsorship and native content opportunities.</p>
-      </div>
-      <div class="info-card">
-        <h3>âš–ï¸ Copyright</h3>
-        <p>If you believe any content on SportsKeen infringes your copyright, please contact us and we will respond within 48 hours.</p>
-      </div>
-      <div class="info-card">
-        <h3>ðŸŒ Based Online</h3>
-        <p>SportsKeen is a digital-first sports media brand serving a global audience of sports fans.</p>
-      </div>
-    </div>
+
+<div class="contact-hero">
+  <div class="container">
+    <h1>Contact <span>SportsKeen</span></h1>
+    <p>Got a tip, a question, or want to work with us? We&rsquo;d love to hear from you.</p>
   </div>
 </div>
+
+<div class="contact-body">
+
+  <div class="contact-form-wrap">
+    <h2>Send us a message</h2>
+    <form id="contactForm">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="e.g. Priya Sharma" required />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="your@email.com" required />
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select>
+          <option>Editorial Enquiry</option>
+          <option>Advertising &amp; Partnerships</option>
+          <option>Copyright / Content Issue</option>
+          <option>Technical Issue</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us what&rsquo;s on your mind&hellip;" required></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Send Message &rarr;</button>
+    </form>
+  </div>
+
+  <div class="contact-sidebar">
+
+    <div class="info-card">
+      <div class="info-card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8152A" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </div>
+      <h3>Editorial</h3>
+      <p>Have a sports story tip or want to contribute? We are always looking for sharp sports writers who fit the SportsKeen voice.</p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8152A" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3>Advertising</h3>
+      <p>Interested in reaching our sports-passionate audience? We offer display advertising, sponsorship and native content opportunities.</p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8152A" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <h3>Copyright</h3>
+      <p>If you believe any content on SportsKeen infringes your copyright, please contact us and we will respond within 48 hours.</p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-card-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8152A" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <h3>Based Online</h3>
+      <p>SportsKeen is a digital-first sports media brand based in India, serving a global audience of sports fans.</p>
+    </div>
+
+  </div>
+
+</div>
+
 <footer class="footer">
   <div class="container">
     <div class="footer-bottom">
-      <span>Â© 2026 SportsKeen. All rights reserved.</span>
-      <span><a href="privacy.html" style="color:rgba(255,255,255,.5)">Privacy Policy</a></span>
+      <span>&copy; 2026 SportsKeen. All rights reserved.</span>
+      <span><a href="privacy.html" style="color:rgba(255,255,255,.5)">Privacy Policy</a> &middot; <a href="terms.html" style="color:rgba(255,255,255,.5)">Terms</a></span>
     </div>
   </div>
 </footer>
@@ -129,13 +298,18 @@
     <button class="cookie-btn-accept" id="cookieAccept">Accept All Cookies</button>
   </div>
 </div>
-<script>(function(){var b=document.getElementById('cookieBanner'),c=localStorage.getItem('sk_cookie_consent');if(c){b.classList.add('hidden');return;}document.getElementById('cookieAccept').addEventListener('click',function(){localStorage.setItem('sk_cookie_consent','accepted');b.classList.add('hidden');});document.getElementById('cookieDecline').addEventListener('click',function(){localStorage.setItem('sk_cookie_consent','declined');b.classList.add('hidden');});})();</script>
 <script>
-  document.getElementById('contactForm').addEventListener('submit', e => {
+  (function(){
+    var b=document.getElementById('cookieBanner'),c=localStorage.getItem('sk_cookie_consent');
+    if(c){b.classList.add('hidden');return;}
+    document.getElementById('cookieAccept').addEventListener('click',function(){localStorage.setItem('sk_cookie_consent','accepted');b.classList.add('hidden');});
+    document.getElementById('cookieDecline').addEventListener('click',function(){localStorage.setItem('sk_cookie_consent','declined');b.classList.add('hidden');});
+  })();
+
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
     e.preventDefault();
-    e.target.innerHTML = '<div style="text-align:center;padding:40px 0"><div style="font-size:2.5rem;margin-bottom:12px">âœ…</div><h3 style="font-size:1.1rem;margin-bottom:8px">Message sent!</h3><p style="color:var(--text-secondary);font-size:.88rem">We\'ll get back to you within 48 hours.</p></div>';
+    this.innerHTML = '<div class="success-box"><div class="success-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div><h3>Message sent!</h3><p>Thanks for getting in touch. We\'ll get back to you within 48 hours.</p></div>';
   });
 </script>
 </body>
 </html>
-
