@@ -502,7 +502,7 @@
 
     // Byline
     const bylineEl = document.getElementById('articleByline');
-    if (bylineEl) bylineEl.textContent = `SportsKeen Editorial Team · ${formatDate(article.pubDate)}`;
+    if (bylineEl) bylineEl.textContent = `${article.author || 'SportsKeen'} · ${formatDate(article.pubDate)}`;
 
     // Summary
     const summaryEl = document.getElementById('articleSummary');
@@ -518,7 +518,7 @@
       // ── ORIGINAL SPORTSKEEN ARTICLE ──────────────────────────
       // Add badge next to byline
       const bylineEl = document.getElementById('articleByline');
-      if (bylineEl) bylineEl.innerHTML = `<span style="display:inline-block;background:#E8152A;color:#fff;font-size:10px;font-weight:700;letter-spacing:2px;padding:2px 8px;border-radius:3px;margin-right:8px;vertical-align:middle;">SPORTSKEEN ORIGINAL</span>SportsKeen Editorial · ${formatDate(article.pubDate)}`;
+      if (bylineEl) bylineEl.innerHTML = `<span style="display:inline-block;background:#E8152A;color:#fff;font-size:10px;font-weight:700;letter-spacing:2px;padding:2px 8px;border-radius:3px;margin-right:8px;vertical-align:middle;">SPORTSKEEN</span>${article.author || 'SportsKeen'} · ${formatDate(article.pubDate)}`;
 
       // Show full content
       if (editorialNote) editorialNote.style.display = 'none';
