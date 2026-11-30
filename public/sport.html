@@ -309,7 +309,7 @@
       sessionStorage.setItem('sk_article', JSON.stringify(article));
       sessionStorage.setItem('sk_allArticles', JSON.stringify(allArticles));
     } catch(e) {}
-    window.location.href = 'article.html';
+    window.location.href = article.id ? `article.html?id=${encodeURIComponent(article.id)}` : 'article.html';
   }
 
   // ── Card builders ──

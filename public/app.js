@@ -105,7 +105,7 @@ function openArticle(article, allArticles) {
       sessionStorage.setItem('sk_allArticles', JSON.stringify(allArticles));
     }
   } catch (e) { /* quota exceeded */ }
-  window.location.href = 'article.html';
+  window.location.href = article.id ? `article.html?id=${encodeURIComponent(article.id)}` : 'article.html';
 }
 
 // ── Card builders ─────────────────────────────────────────

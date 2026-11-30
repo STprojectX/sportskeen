@@ -351,7 +351,7 @@
       sessionStorage.setItem('sk_article', JSON.stringify(article));
       if (allArticles) sessionStorage.setItem('sk_allArticles', JSON.stringify(allArticles));
     } catch(e) {}
-    window.location.href = 'article.html';
+    window.location.href = article.id ? `article.html?id=${encodeURIComponent(article.id)}` : 'article.html';
   }
 
   // ── Card builder for related ──
@@ -376,7 +376,10 @@
 
   // ── Render article ──
 
-  function renderArticle() {
+  async function renderArticle() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const urlId = urlParams.get('id');
+
     let article, allArticles;
     try {
       const raw = sessionStorage.getItem('sk_article');
@@ -388,12 +391,34 @@
       allArticles = [];
     }
 
+    // If URL has ?id= and sessionStorage doesn't match, fetch the article by ID
+    if (urlId && (!article || article.id !== urlId)) {
+      try {
+        const resp = await fetch(`/api/article/${encodeURIComponent(urlId)}`);
+        if (resp.ok) {
+          article = await resp.json();
+          if (!allArticles.length) {
+            try {
+              const r2 = await fetch('/api/news?limit=50');
+              if (r2.ok) { const d = await r2.json(); allArticles = d.articles || []; }
+            } catch(e) {}
+          }
+        }
+      } catch(e) {}
+    }
+
     if (!article) {
       document.getElementById('articleTitle').textContent = 'Article not found.';
       document.getElementById('articleSummary').textContent = 'Please go back to the homepage and select an article.';
-      document.getElementById('bodyPara1').textContent = '';
       return;
     }
+
+    // Update URL and canonical so each article has a unique shareable link
+    if (article.id && !urlId) {
+      history.replaceState(null, '', `article.html?id=${encodeURIComponent(article.id)}`);
+    }
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical && article.id) canonical.href = `https://sportskeen.com/article.html?id=${encodeURIComponent(article.id)}`;
 
     const sport = article.category || 'Sports';
     const em = EMOJI[sport] || '🏆';
@@ -641,7 +666,7 @@
   // ── Boot ──
 
   document.addEventListener('DOMContentLoaded', () => {
-    renderArticle();
+    renderArticle().then(() => {});
     setupNewsletterForms();
     setupStickyAd();
     setupScrollTop();

@@ -264,6 +264,18 @@ app.get('/api/news', async (req, res) => {
   }
 });
 
+app.get('/api/article/:id', (req, res) => {
+  const id = req.params.id.replace(/[^a-zA-Z0-9_-]/g, '');
+  const filepath = path.join(CONTENT_DIR, `${id}.json`);
+  if (!fs.existsSync(filepath)) return res.status(404).json({ error: 'Article not found' });
+  try {
+    const article = JSON.parse(fs.readFileSync(filepath, 'utf8'));
+    res.json({ ...article, original: true, source: 'SportsKeen', category: article.sport || article.category, image: article.image || SPORT_DEFAULT_IMAGES[article.sport] || null });
+  } catch (e) {
+    res.status(500).json({ error: 'Failed to read article' });
+  }
+});
+
 app.get('/api/categories', (req, res) => {
   const categories = ['All', ...new Set(FEEDS.map(f => f.category))];
   res.json(categories);
