@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -404,17 +404,17 @@
 
   function makeGridCard(a, allArticles) {
     const div = document.createElement('div');
-    div.className = 'grid-card';
+    div.className = 'news-card';
     const s = a.category || 'Sports';
     const imgSrc = a.image || placeholder(s);
     div.innerHTML = `
-      <div class="gc-img-wrap">
-        <img class="gc-img" src="${esc(imgSrc)}" alt="${esc(a.title)}" loading="lazy" onerror="this.src='${placeholder(s)}'" />
+      <div class="nc-img-wrap">
+        <img class="nc-img" src="${esc(imgSrc)}" alt="${esc(a.title)}" loading="lazy" onerror="this.src='${placeholder(s)}'" />
         <span class="sport-badge badge-${esc(s)}">${esc(EMOJI[s]||'')} ${esc(s)}</span>
       </div>
-      <div class="gc-body">
-        <div class="gc-title">${esc(a.title)}</div>
-        <div class="gc-meta">${a.original ? esc(a.author||'SportsKeen') : esc(a.source||'SportsKeen')} · ${timeAgo(a.pubDate)}</div>
+      <div class="nc-body">
+        <div class="nc-title">${esc(a.title)}</div>
+        <div class="nc-meta">${esc(a.author||a.source||'SportsKeen')} · ${timeAgo(a.pubDate)}</div>
       </div>`;
     div.addEventListener('click', () => openArticle(a, allArticles));
     return div;
@@ -712,4 +712,3 @@
 <script>(function(){var b=document.getElementById('cookieBanner'),c=localStorage.getItem('sk_cookie_consent');if(c){b.classList.add('hidden');return;}document.getElementById('cookieAccept').addEventListener('click',function(){localStorage.setItem('sk_cookie_consent','accepted');b.classList.add('hidden');});document.getElementById('cookieDecline').addEventListener('click',function(){localStorage.setItem('sk_cookie_consent','declined');b.classList.add('hidden');});})();</script>
 </body>
 </html>
-

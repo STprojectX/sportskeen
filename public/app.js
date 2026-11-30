@@ -130,33 +130,18 @@ function makeHeroMain(article, allArticles) {
   return div;
 }
 
-function makeHeroSide(article, allArticles) {
+function makeNewsCard(article, allArticles, extraClass) {
   const div = document.createElement('div');
-  div.className = 'hero-card-side';
+  div.className = 'news-card' + (extraClass ? ' ' + extraClass : '');
   const sport = article.category || 'Sports';
   div.innerHTML = `
-    <img src="${esc(imgOrPlaceholder(article))}" alt="${esc(article.title)}" loading="lazy" onerror="this.src='${placeholder(sport)}'" />
-    <div class="card-gradient"></div>
-    <div class="card-body">
+    <div class="nc-img-wrap">
+      <img class="nc-img" src="${esc(imgOrPlaceholder(article))}" alt="${esc(article.title)}" loading="lazy" onerror="this.src='${placeholder(sport)}'" />
       <span class="sport-badge badge-${esc(sport)}">${esc(EMOJI[sport]||'')} ${esc(sport)}</span>
-      <div class="card-title">${esc(article.title)}</div>
-      <div class="card-meta">${esc(article.author||article.source||'SportsKeen')} · ${timeAgo(article.pubDate)}</div>
-    </div>`;
-  div.addEventListener('click', () => openArticle(article, allArticles));
-  return div;
-}
-
-function makeFeaturedCard(article, allArticles) {
-  const div = document.createElement('div');
-  div.className = 'featured-card';
-  const sport = article.category || 'Sports';
-  div.innerHTML = `
-    <img class="fc-img" src="${esc(imgOrPlaceholder(article))}" alt="${esc(article.title)}" loading="lazy" onerror="this.src='${placeholder(sport)}'" />
-    <div class="fc-overlay"></div>
-    <div class="fc-body">
-      <span class="sport-badge badge-${esc(sport)}">${esc(EMOJI[sport]||'')} ${esc(sport)}</span>
-      <div class="fc-title">${esc(article.title)}</div>
-      <div class="fc-meta">${esc(article.author||article.source||'SportsKeen')} · ${timeAgo(article.pubDate)}</div>
+    </div>
+    <div class="nc-body">
+      <div class="nc-title">${esc(article.title)}</div>
+      <div class="nc-meta">${esc(article.author||article.source||'SportsKeen')} · ${timeAgo(article.pubDate)}</div>
     </div>`;
   div.addEventListener('click', () => openArticle(article, allArticles));
   return div;
@@ -183,23 +168,6 @@ function makeListCard(article, allArticles) {
   return div;
 }
 
-function makeGridCard(article, allArticles) {
-  const div = document.createElement('div');
-  div.className = 'grid-card';
-  const sport = article.category || 'Sports';
-  div.innerHTML = `
-    <div class="gc-img-wrap">
-      <img class="gc-img" src="${esc(imgOrPlaceholder(article))}" alt="${esc(article.title)}" loading="lazy" onerror="this.src='${placeholder(sport)}'" />
-      <span class="sport-badge badge-${esc(sport)}">${esc(EMOJI[sport]||'')} ${esc(sport)}</span>
-    </div>
-    <div class="gc-body">
-      <div class="gc-title">${esc(article.title)}</div>
-      <div class="gc-meta">${esc(article.author||article.source||'SportsKeen')} · ${timeAgo(article.pubDate)}</div>
-      ${article.summary ? `<div class="gc-summary">${esc(article.summary)}</div>` : ''}
-    </div>`;
-  div.addEventListener('click', () => openArticle(article, allArticles));
-  return div;
-}
 
 // ── Section renderers ─────────────────────────────────────
 
@@ -213,7 +181,7 @@ function renderOriginals(articles) {
     return;
   }
   grid.innerHTML = '';
-  originals.forEach(a => grid.appendChild(makeGridCard(a, articles)));
+  originals.forEach(a => grid.appendChild(makeNewsCard(a, articles)));
 }
 
 function renderTicker(articles) {
@@ -272,8 +240,8 @@ function renderHero(articles) {
 
   const side = document.createElement('div');
   side.className = 'hero-side';
-  if (articles[1]) side.appendChild(makeHeroSide(articles[1], articles));
-  if (articles[2]) side.appendChild(makeHeroSide(articles[2], articles));
+  if (articles[1]) side.appendChild(makeNewsCard(articles[1], articles));
+  if (articles[2]) side.appendChild(makeNewsCard(articles[2], articles));
   grid.appendChild(side);
 }
 
@@ -301,7 +269,7 @@ function renderHomeSection(sport, articles, containerId, featuredCount, listCoun
   if (articles[0]) {
     const wrap = document.createElement('div');
     wrap.className = 'col-featured';
-    wrap.appendChild(makeFeaturedCard(articles[0], articles));
+    wrap.appendChild(makeNewsCard(articles[0], articles, 'news-card--tall'));
     container.appendChild(wrap);
   }
 
@@ -350,7 +318,7 @@ function setupSearch() {
       if (hits.length === 0) {
         resultsEl.innerHTML = '<p style="grid-column:1/-1;color:var(--text-muted);padding:20px 0;">No results found.</p>';
       } else {
-        hits.forEach(a => resultsEl.appendChild(makeGridCard(a, cachedAllArticles)));
+        hits.forEach(a => resultsEl.appendChild(makeNewsCard(a, cachedAllArticles)));
       }
     }
     if (overlay) overlay.classList.remove('hidden');
