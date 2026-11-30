@@ -325,7 +325,7 @@
       </div>
       <div class="gc-body">
         <div class="gc-title">${esc(a.title)}</div>
-        <div class="gc-meta">${esc(a.source||'SportsKeen')} · ${timeAgo(a.pubDate)}</div>
+        <div class="gc-meta">${a.original ? esc(a.author||'SportsKeen') : esc(a.source||'SportsKeen')} · ${timeAgo(a.pubDate)}</div>
         ${a.summary ? `<div class="gc-summary">${esc(a.summary)}</div>` : ''}
       </div>`;
     div.addEventListener('click', () => openArticle(a));

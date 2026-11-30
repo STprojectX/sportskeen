@@ -194,7 +194,7 @@ function makeGridCard(article, allArticles) {
     </div>
     <div class="gc-body">
       <div class="gc-title">${esc(article.title)}</div>
-      <div class="gc-meta">${esc(article.source||'SportsKeen')} · ${timeAgo(article.pubDate)}</div>
+      <div class="gc-meta">${article.original ? esc(article.author||'SportsKeen') : esc(article.source||'SportsKeen')} · ${timeAgo(article.pubDate)}</div>
       ${article.summary ? `<div class="gc-summary">${esc(article.summary)}</div>` : ''}
     </div>`;
   div.addEventListener('click', () => openArticle(article, allArticles));
