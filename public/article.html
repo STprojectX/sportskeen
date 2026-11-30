@@ -132,6 +132,13 @@
       <div class="article-body" id="articleBody">
         <p class="article-summary-para" id="articleSummary">Loading summary…</p>
 
+        <div class="article-sk-take hidden" id="articleSkTake">
+          <div class="sk-take-header">
+            <span class="sk-take-label">SPORTSKEEN TAKE</span>
+          </div>
+          <p class="sk-take-text" id="articleSkTakeText"></p>
+        </div>
+
         <div class="article-editorial-note" id="articleEditorialNote">
           This story was originally reported by <strong id="articleSourceName">the source</strong>. SportsKeen provides editorial curation and analysis of the world's top sports news.
         </div>
@@ -453,6 +460,14 @@
     // Summary
     const summaryEl = document.getElementById('articleSummary');
     if (summaryEl) summaryEl.textContent = article.summary || '';
+
+    // SportsKeen Take
+    const skTake = document.getElementById('articleSkTake');
+    const skTakeText = document.getElementById('articleSkTakeText');
+    if (skTake && skTakeText && article.editorial) {
+      skTakeText.textContent = article.editorial;
+      skTake.classList.remove('hidden');
+    }
 
     const editorialNote = document.getElementById('articleEditorialNote');
     const ctaBtn = document.getElementById('articleCTA');

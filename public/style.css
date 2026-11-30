@@ -1430,6 +1430,40 @@ button { cursor: pointer; border: none; background: none; font-family: var(--fon
   margin-bottom: 24px;
 }
 
+.article-sk-take {
+  background: linear-gradient(135deg, #1a0a0d 0%, #2d1117 100%);
+  border: 1px solid rgba(232,21,42,0.3);
+  border-left: 4px solid var(--brand-red);
+  border-radius: 0 8px 8px 0;
+  padding: 18px 20px;
+  margin: 28px 0;
+  position: relative;
+}
+.sk-take-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sk-take-label {
+  background: var(--brand-red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding: 3px 10px;
+  border-radius: 3px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12px;
+}
+.sk-take-text {
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255,255,255,0.88);
+  margin: 0;
+  font-style: italic;
+}
+
 .article-editorial-note {
   background: var(--surface-2);
   border-left: 4px solid var(--brand-red);
