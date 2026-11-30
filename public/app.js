@@ -121,7 +121,7 @@ function makeHeroMain(article, allArticles) {
       <span class="sport-badge badge-${esc(sport)}">${esc(EMOJI[sport]||'')} ${esc(sport)}</span>
       <div class="card-title">${esc(article.title)}</div>
       <div class="card-meta">
-        <span>${esc(article.source||'SportsKeen')}</span>
+        <span>${esc(article.author||article.source||'SportsKeen')}</span>
         <span class="meta-sep">·</span>
         <span>${timeAgo(article.pubDate)}</span>
       </div>
@@ -140,7 +140,7 @@ function makeHeroSide(article, allArticles) {
     <div class="card-body">
       <span class="sport-badge badge-${esc(sport)}">${esc(EMOJI[sport]||'')} ${esc(sport)}</span>
       <div class="card-title">${esc(article.title)}</div>
-      <div class="card-meta">${esc(article.source||'SportsKeen')} · ${timeAgo(article.pubDate)}</div>
+      <div class="card-meta">${esc(article.author||article.source||'SportsKeen')} · ${timeAgo(article.pubDate)}</div>
     </div>`;
   div.addEventListener('click', () => openArticle(article, allArticles));
   return div;
@@ -156,7 +156,7 @@ function makeFeaturedCard(article, allArticles) {
     <div class="fc-body">
       <span class="sport-badge badge-${esc(sport)}">${esc(EMOJI[sport]||'')} ${esc(sport)}</span>
       <div class="fc-title">${esc(article.title)}</div>
-      <div class="fc-meta">${esc(article.source||'SportsKeen')} · ${timeAgo(article.pubDate)}</div>
+      <div class="fc-meta">${esc(article.author||article.source||'SportsKeen')} · ${timeAgo(article.pubDate)}</div>
     </div>`;
   div.addEventListener('click', () => openArticle(article, allArticles));
   return div;
@@ -174,7 +174,7 @@ function makeListCard(article, allArticles) {
     <div class="lc-body">
       <div class="lc-title">${esc(article.title)}</div>
       <div class="lc-meta">
-        <span>${esc(article.source||'SportsKeen')}</span>
+        <span>${esc(article.author||article.source||'SportsKeen')}</span>
         <span class="meta-sep">·</span>
         <span>${timeAgo(article.pubDate)}</span>
       </div>
@@ -194,7 +194,7 @@ function makeGridCard(article, allArticles) {
     </div>
     <div class="gc-body">
       <div class="gc-title">${esc(article.title)}</div>
-      <div class="gc-meta">${article.original ? esc(article.author||'SportsKeen') : esc(article.source||'SportsKeen')} · ${timeAgo(article.pubDate)}</div>
+      <div class="gc-meta">${esc(article.author||article.source||'SportsKeen')} · ${timeAgo(article.pubDate)}</div>
       ${article.summary ? `<div class="gc-summary">${esc(article.summary)}</div>` : ''}
     </div>`;
   div.addEventListener('click', () => openArticle(article, allArticles));
@@ -530,7 +530,7 @@ function renderSidebar(allArticles) {
         <div class="most-read-title">${esc(a.title)}</div>
         <div class="most-read-meta">
           <span class="sport-badge badge-${esc(sport)}" style="font-size:9px;padding:2px 5px;margin-bottom:0;">${esc(sport)}</span>
-          &nbsp;${esc(a.source||'SportsKeen')}
+          &nbsp;${esc(a.author||a.source||'SportsKeen')}
         </div>`;
       li.addEventListener('click', () => openArticle(a, allArticles));
       mrList.appendChild(li);
