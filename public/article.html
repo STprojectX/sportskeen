@@ -11,7 +11,15 @@
     gtag('js', new Date());
     gtag('config', 'G-DQ9YGFG45Q');
   </script>
-    <link rel="canonical" href="https://sportskeen.com/article.html">
+  <script>
+    (function(){
+      var id = new URLSearchParams(window.location.search).get('id');
+      var c = document.createElement('link');
+      c.rel = 'canonical';
+      c.href = id ? 'https://sportskeen.com/article.html?id=' + encodeURIComponent(id) : 'https://sportskeen.com/article.html';
+      document.currentScript.parentNode.insertBefore(c, document.currentScript);
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title id="pageTitle">Article — SportsKeen</title>
