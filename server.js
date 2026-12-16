@@ -117,7 +117,9 @@ function loadOriginalArticles() {
     return fs.readdirSync(CONTENT_DIR)
       .filter(f => f.endsWith('.json'))
       .map(f => {
-        try { return JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, f), 'utf8')); }
+        // The id always comes from the filename: /api/article/:id looks files up by
+        // name, so an id field that differs would produce broken links.
+        try { return { ...JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, f), 'utf8')), id: f.slice(0, -5) }; }
         catch (e) { console.warn(`Bad article file: ${f}`, e.message); return null; }
       })
       .filter(Boolean)
