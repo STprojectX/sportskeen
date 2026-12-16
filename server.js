@@ -33,6 +33,12 @@ function decodeEntities(str) {
 }
 
 app.use(cors());
+// Google must be able to fetch /api to render article pages (their text loads
+// from it), but the raw JSON responses should not be indexed as pages.
+app.use('/api', (req, res, next) => {
+  res.set('X-Robots-Tag', 'noindex');
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 
 const FEEDS = [
