@@ -7,6 +7,7 @@ Sports news site. Main goal: Google AdSense approval (first rejected for "low-va
 - Hosted on Render (paid low-cost tier), auto-deploys on push to `main` (github.com/STprojectX/sportskeen). UptimeRobot pings it to keep it awake.
 - Article URLs: `article.html?id=<filename-without-.json>`. Sport pages: `sport.html?sport=<Sport>`.
 - `article.html` and `sport.html` set their canonical tag with an inline script in `<head>` that includes the query param. Keep it that way: a static canonical made Google skip 129 pages.
+- Article and sport pages load their text from `/api` in the browser. Never `Disallow: /api` in `robots.txt`: Googlebot would render the pages empty. `/api` responses send `X-Robots-Tag: noindex` instead (fixed 2026-12-17).
 - `public/ads.txt`: `google.com, pub-4070214681861034, DIRECT, f08c47fec0942fa0`
 
 ## Publishing articles
