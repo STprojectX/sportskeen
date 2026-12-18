@@ -13,7 +13,12 @@ Sports news site. Main goal: Google AdSense approval (first rejected for "low-va
 ## Publishing articles
 Usually 8 per session, one each: Football, Cricket, F1, Tennis, Basketball, Rugby, Golf, Athletics.
 
-JSON fields: `id` (same as filename), `title`, `summary`, `content` (paragraphs separated by `\n\n`), `sport`, `author` ("SportsKeen <Sport>"), `pubDate` (YYYY-MM-DD), `image`, `tags`, `original: true`, `source: "SportsKeen"`, `editorial` (the SPORTSKEEN TAKE).
+JSON fields: `id` (same as filename), `title`, `summary`, `content` (paragraphs separated by `\n\n`), `sport`, `author` ("SportsKeen <Sport>"), `pubDate` (YYYY-MM-DD), `image`, `imageAlt`, `imageCredit`, `imageSource`, `tags`, `original: true`, `source: "SportsKeen"`, `editorial` (the SPORTSKEEN TAKE).
+
+Images (from 2026-12-19):
+- Use a relevant Wikimedia Commons photo of the player, team or venue in the story, not a generic stock photo. Find one with `python3 tools/commons_image.py "<player or venue>"`; it returns only CC0, public domain, CC BY and CC BY-SA images, with `image`, `imageCredit` and `imageSource` ready to paste.
+- Always set `imageCredit` and `imageSource` (the licence requires the credit; the article page shows it on the photo) and a descriptive `imageAlt` saying who and where, from the Commons description. Don't claim the photo is from the event in the story unless it is.
+- Never copy photos from news sites or agencies. If nothing relevant is on Commons, use a broader search (team, venue, competition) before falling back to a stock image.
 
 Editorial rules:
 - Never use em dashes.

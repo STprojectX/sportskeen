@@ -456,10 +456,18 @@
     const heroWrap = document.getElementById('articleHeroWrap');
     if (heroWrap) {
       if (article.image) {
+        // Photo credit, required by the Creative Commons licences of Wikimedia Commons images.
+        const creditUrl = /^https:\/\//.test(article.imageSource || '') ? article.imageSource : '';
+        const credit = article.imageCredit
+          ? `<p class="article-hero-credit">${creditUrl
+              ? `<a href="${esc(creditUrl)}" target="_blank" rel="noopener nofollow">${esc(article.imageCredit)}</a>`
+              : esc(article.imageCredit)}</p>`
+          : '';
         heroWrap.innerHTML = `
           <div class="article-hero">
-            <img src="${esc(article.image)}" alt="${esc(article.title)}" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,${grad[0]},${grad[1]})';" />
+            <img src="${esc(article.image)}" alt="${esc(article.imageAlt || article.title)}" onerror="this.onerror=null;this.parentElement.style.background='linear-gradient(135deg,${grad[0]},${grad[1]})';" />
             <div class="article-hero-gradient"></div>
+            ${credit}
           </div>`;
       } else {
         heroWrap.innerHTML = `
