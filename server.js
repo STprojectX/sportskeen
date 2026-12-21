@@ -39,6 +39,24 @@ app.use('/api', (req, res, next) => {
   res.set('X-Robots-Tag', 'noindex');
   next();
 });
+
+// Articles removed on 2026-12-21 because they reported events that did not
+// happen. Their old URLs redirect permanently to an accurate article (or the
+// sport page) so links and indexed URLs keep working.
+const ARTICLE_REDIRECTS = {
+  'tennis-next-gen-atp-finals-mensik-wins-2026': 'article.html?id=tennis-landaluce-wins-next-gen-atp-finals-reggio-calabria-2026',
+  'tennis-next-gen-atp-finals-jeddah-2026': 'article.html?id=tennis-landaluce-wins-next-gen-atp-finals-reggio-calabria-2026',
+  'basketball-nba-cup-spurs-beat-celtics-wembanyama-mvp-2026': 'article.html?id=basketball-celtics-beat-spurs-94-84-win-nba-cup-tatum-mvp-2026',
+  'athletics-cheptegei-indoor-5000m-record-birmingham-2026': 'article.html?id=athletics-hodgkinson-indoor-800m-world-record-ratified-2026',
+  'rugby-ecc-leinster-harlequins-pool-december-2026': 'article.html?id=rugby-sale-stun-leinster-champions-cup-december-2026',
+  'f1-redbull-lawson-2027-seat-confirmed-december-2026': 'sport.html?sport=F1',
+};
+app.get('/article.html', (req, res, next) => {
+  const target = ARTICLE_REDIRECTS[req.query.id];
+  if (target) return res.redirect(301, `/${target}`);
+  next();
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 
 const FEEDS = [
