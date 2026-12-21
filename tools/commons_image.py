@@ -8,7 +8,7 @@ image (1200px thumbnail URL), imageCredit, imageSource (Commons file page),
 plus license and description so a person can judge relevance.
 Only CC0, public domain, CC BY and CC BY-SA images are returned.
 """
-import argparse, html, json, re, sys, urllib.parse, urllib.request
+import argparse, html, json, re, sys, time, urllib.parse, urllib.request
 
 API = "https://commons.wikimedia.org/w/api.php"
 UA = "SportsKeenImageFinder/1.0 (https://sportskeen.com)"
@@ -56,8 +56,18 @@ if __name__ == "__main__":
     ap.add_argument("query")
     ap.add_argument("--limit", type=int, default=8)
     a = ap.parse_args()
-    try:
-        print(json.dumps(search(a.query, a.limit), indent=2, ensure_ascii=False))
-    except Exception as e:
-        print(f"error: {e}", file=sys.stderr)
+    # Commons search sometimes returns no pages for a moment, so retry before giving up.
+    results, err = [], None
+    for attempt in range(4):
+        try:
+            results = search(a.query, a.limit)
+            err = None
+        except Exception as e:
+            err = e
+        if results:
+            break
+        time.sleep(2 * (attempt + 1))
+    if err and not results:
+        print(f"error: {err}", file=sys.stderr)
         sys.exit(1)
+    print(json.dumps(results, indent=2, ensure_ascii=False))
